@@ -9,3 +9,11 @@ chrome.action.onClicked.addListener((tab) => {
     }
   });
 });
+
+chrome.runtime.onInstalled.addListener((details) => {
+  if (details.reason === "install") {
+    chrome.tabs.create({
+      url: "https://kayo-pip-force.pages.dev/welcome.html"
+    });
+  }
+});
